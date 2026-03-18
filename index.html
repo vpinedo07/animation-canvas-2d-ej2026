@@ -1,16 +1,116 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>POO con Canvas</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Canvas Glassmorphism</title>
+
+  <!-- Bootstrap -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- CSS propio -->
+  <link rel="stylesheet" href="./assets/css/styles.css" />
 </head>
-
 <body>
-    <canvas id="canvas"></canvas>
 
-    <script src="./assets/js/main.js"></script>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg glass-nav sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-white" href="#">Canvas Glass App</a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#menuNavbar"
+        aria-controls="menuNavbar"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon custom-toggler"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="menuNavbar">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link text-white" href="#controles">Controles</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white" href="#canvasSection">Canvas</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white" href="#footer">Programador</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Contenido principal -->
+  <main class="container py-5">
+
+    <section id="controles" class="glass-card p-4 mb-4">
+      <div class="row g-4 align-items-end">
+        <div class="col-12">
+          <h1 class="text-white mb-3">Generador de círculos con Canvas</h1>
+          <p class="text-light mb-0">
+            Ajusta el número de círculos y el tamaño del canvas con un diseño moderno estilo Glassmorphism.
+          </p>
+        </div>
+
+        <div class="col-md-4">
+          <label for="cantidad" class="form-label text-white">Número de círculos</label>
+          <input type="number" id="cantidad" class="form-control custom-input" min="1" max="200" value="10" />
+        </div>
+
+        <div class="col-md-3">
+          <label for="canvasWidth" class="form-label text-white">Ancho del canvas</label>
+          <input type="number" id="canvasWidth" class="form-control custom-input" min="300" max="1400" value="900" />
+        </div>
+
+        <div class="col-md-3">
+          <label for="canvasHeight" class="form-label text-white">Alto del canvas</label>
+          <input type="number" id="canvasHeight" class="form-control custom-input" min="200" max="900" value="500" />
+        </div>
+
+        <div class="col-md-2 d-grid">
+          <button id="btnAplicar" class="btn btn-glass">
+            Aplicar cambios
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="canvasSection" class="glass-card p-4 mb-5">
+      <div class="d-flex justify-content-between align-items-center flex-wrap mb-3">
+        <h2 class="text-white mb-2">Canvas interactivo</h2>
+        <span class="badge rounded-pill text-bg-light px-3 py-2">
+          Animación en tiempo real
+        </span>
+      </div>
+
+      <div class="canvas-wrapper">
+        <canvas id="canvas"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="footer" class="glass-footer py-4 mt-auto">
+    <div class="container text-center text-white">
+      <p class="mb-1 fw-bold">Programador: Víctor Pinedo</p>
+      <p class="mb-0">Aplicación de Canvas con Bootstrap, Glassmorphism y animación de círculos</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+
+  <!-- JS propio -->
+  <script src="./assets/js/main.js"></script>
 </body>
-
 </html>
