@@ -1,11 +1,11 @@
 const canvas = document.getElementById("canvas");
 let ctx = canvas.getContext("2d");
 
-//Obtiene las dimensiones de la pantalla actual
-const window_height = window.innerHeight;
-const window_width = window.innerWidth;
+// Obtiene las dimensiones de la pantalla actual
+const window_height = window.innerHeight / 2;
+const window_width = window.innerWidth / 2;
 
-//El canvas tiene las mismas dimensiones que la pantalla
+// El canvas tiene las mismas dimensiones que la pantalla
 canvas.height = window_height;
 canvas.width = window_width;
 
@@ -18,7 +18,6 @@ class Circle {
     this.radius = radius;
     this.color = color;
     this.text = text;
-
     this.speed = speed;
 
     this.dx = 1 * this.speed;
@@ -27,80 +26,80 @@ class Circle {
 
   draw(context) {
     context.beginPath();
-
     context.strokeStyle = this.color;
+    context.lineWidth = 2;
+
+    context.arc(this.posX, this.posY, this.radius, 0, Math.PI * 2, false);
+    context.stroke();
+    context.closePath();
+
+    context.beginPath();
+    context.fillStyle = this.color;
     context.textAlign = "center";
     context.textBaseline = "middle";
     context.font = "20px Arial";
     context.fillText(this.text, this.posX, this.posY);
-
-    context.lineWidth = 2;
-    context.arc(this.posX, this.posY, this.radius, 0, Math.PI * 2, false);
-    context.stroke();
     context.closePath();
   }
 
   update(context) {
-    //context.clearRect(0, 0, window_width, window_height);
-
-    this.draw(context);
-
-    //Si el círculo supera el margen derecho entonces se mueve a la izquierda
-    if (this.posX + this.radius > window_width) {
-      this.dx = -this.dx;
-    }
-
-    //Si el círculo supera el margen izquierdo entonces se mueve a la derecha
-    if (this.posX - this.radius < 0) {
-      this.dx = -this.dx;
-    }
-
-    //Si el círculo supera el margen superior entonces se mueve hacia abajo
-    if (this.posY - this.radius < 0) {
-      this.dy = -this.dy;
-    }
-
-    //Si el círculo supera el margen inferior entonces se mueve hacia arriba
-    if (this.posY + this.radius > window_height) {
-      this.dy = -this.dy;
-    }
-
+    // Primero mueve
     this.posX += this.dx;
     this.posY += this.dy;
+
+    // Rebote en borde derecho
+    if (this.posX + this.radius >= canvas.width) {
+      this.posX = canvas.width - this.radius;
+      this.dx = -this.dx;
+    }
+
+    // Rebote en borde izquierdo
+    if (this.posX - this.radius <= 0) {
+      this.posX = this.radius;
+      this.dx = -this.dx;
+    }
+
+    // Rebote en borde inferior
+    if (this.posY + this.radius >= canvas.height) {
+      this.posY = canvas.height - this.radius;
+      this.dy = -this.dy;
+    }
+
+    // Rebote en borde superior
+    if (this.posY - this.radius <= 0) {
+      this.posY = this.radius;
+      this.dy = -this.dy;
+    }
+
+    this.draw(context);
   }
 }
 
-/* let arrayCircle=[];
+// Genera una posición aleatoria válida considerando el radio
+function getRandomPosition(radius, max) {
+  return Math.random() * (max - radius * 2) + radius;
+}
 
-for(let i=0; i<10;i++){
+// Círculo 1
+let randomRadius1 = Math.floor(Math.random() * 100 + 30);
+let randomX1 = getRandomPosition(randomRadius1, canvas.width);
+let randomY1 = getRandomPosition(randomRadius1, canvas.height);
 
-    let randomX =  Math.random()* window_width;
-    let randomY =  Math.random()* window_height;
-    let randomRadius = Math.floor(Math.random()*100 + 30);
+let miCirculo = new Circle(randomX1, randomY1, randomRadius1, "blue", "Tec1", 5);
 
-    let miCirculo = new Circle(randomX, randomY, randomRadius, 'blue', i+1);
+// Círculo 2
+let randomRadius2 = Math.floor(Math.random() * 100 + 30);
+let randomX2 = getRandomPosition(randomRadius2, canvas.width);
+let randomY2 = getRandomPosition(randomRadius2, canvas.height);
 
-    //Agrega el objeto al array
-    arrayCircle.push(miCirculo);
-    arrayCircle[i].draw(ctx);
-} */
+let miCirculo2 = new Circle(randomX2, randomY2, randomRadius2, "red", "Tec2", 2);
 
-let randomX = Math.random() * window_width;
-let randomY = Math.random() * window_height;
-let randomRadius = Math.floor(Math.random() * 100 + 30);
-
-let miCirculo = new Circle(randomX, randomY, randomRadius, "blue", "Tec1", 5);
-miCirculo.draw(ctx);
-
-let miCirculo2 = new Circle(randomX, randomY, randomRadius, "red", "Tec2", 2);
-miCirculo2.draw(ctx);
-
-let updateCircle = function () {
+function updateCircle() {
   requestAnimationFrame(updateCircle);
-  ctx.clearRect(0, 0, window_width, window_height);
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
   miCirculo.update(ctx);
   miCirculo2.update(ctx);
-};
+}
 
 updateCircle();
-
